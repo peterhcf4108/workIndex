@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物业综合管理平台</title>
+    <style>
+        /* 关键：重置全局边距，确保父级元素无冗余空间 */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;  /* 强制html/body占满视口高度 */
+            overflow: hidden;  /* 防止页面整体滚动 */
+        }
+
+        .container {
+            width: 100%;  /* 宽度占满屏幕 */
+            height: 100vh;  /* 容器高度=视口高度 */
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #1a73e8;
+            color: white;
+            padding: 15px 20px;  /* 减少头部上下padding */
+        }
+
+        h1 {
+            font-size: 20px;  /* 缩小标题字体 */
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 12px;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            overflow-x: auto;
+            border-bottom: 1px solid #e8eaed;
+            flex-shrink: 0;  /* 标签栏不收缩 */
+            height: 50px;  /* 固定标签栏高度（原动态计算） */
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 160px;
+            padding: 12px 15px;  /* 减少标签内边距 */
+            font-size: 14px;
+            line-height: 1.2;  /* 优化文字行高 */
+        }
+
+        .tab-content {
+            flex: 1;  /* 占据剩余所有空间 */
+            padding: 0;  /* 移除内容区padding */
+            overflow: hidden;  /* 隐藏滚动条（由iframe内部控制） */
+        }
+
+        .tab-iframe {
+            width: 100%;  /* 宽度占满内容区 */
+            height: 100%;  /* 高度占满内容区 */
+            border: none;  /* 移除iframe边框 */
+            margin: 0;  /* 移除默认边距 */
+            padding: 0;  /* 移除内边距 */
+        }
+
+        /* 小屏幕适配（可选，用户主要关注电脑端） */
+        @media (max-width: 1024px) {
+            .container {
+                height: 100vh;
+            }
+            
+            header {
+                padding: 12px 15px;
+            }
+            
+            h1 {
+                font-size: 18px;
+            }
+            
+            .tabs {
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>物业综合管理平台</h1>
+            <p>点击下方标签查看各区域实时监控与巡更记录</p>
+        </header>
+
+        <div class="tabs" id="tabContainer">
+            <!-- 标签按钮通过JavaScript动态生成 -->
+        </div>
+
+        <div class="tab-content">
+            <iframe class="tab-iframe" id="mainIframe" src=""></iframe>
+        </div>
+    </div>
+
+    <script>
+        const pages = [
+            { name: "商业银行外围", url: "https://qr61.cn/oQLh68/qcV9CMt" },
+            { name: "江南电缆外围", url: "https://qr61.cn/oQLh68/qTtTbUY" },
+            { name: "3#地库", url: "https://qr61.cn/oQLh68/q4753ee" },
+            { name: "5#地库", url: "https://qr61.cn/oQLh68/qxTNIxc" },
+            { name: "6#地库", url: "https://qr61.cn/oQLh68/qWdWdyD" },
+            { name: "7#地库", url: "https://qr61.cn/oQLh68/qS4i98C" },
+            { name: "1#楼", url: "https://qr61.cn/oQLh68/qYiwT41" },
+            { name: "2#楼", url: "https://qr61.cn/oQLh68/qA1b3cA" },
+            { name: "3#楼", url: "https://qr61.cn/oQLh68/qkkLFS3" },
+            { name: "5#楼", url: "https://qr61.cn/oQLh68/qEEjydu" },
+            { name: "6#楼", url: "https://qr61.cn/oQLh68/qO0uWqX" },
+            { name: "7#楼", url: "https://qr61.cn/oQLh68/q0SMSsu" },
+            { name: "8#楼", url: "https://qr61.cn/oQLh68/qxivDEJ" }
+        ];
+
+        function initTabs() {
+            const tabContainer = document.getElementById('tabContainer');
+            const mainIframe = document.getElementById('mainIframe');
+
+            pages.forEach((page, index) => {
+                const button = document.createElement('button');
+                button.className = `tab-btn ${index === 0 ? 'active' : ''}`;
+                button.textContent = page.name;
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    mainIframe.src = page.url;
+                });
+                tabContainer.appendChild(button);
+            });
+
+            if (pages.length > 0) mainIframe.src = pages[0].url;
+        }
+
+        window.onload = initTabs;
+    </script>
+</body>
+</html>
